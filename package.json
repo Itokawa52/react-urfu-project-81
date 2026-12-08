@@ -1,0 +1,25 @@
+{
+  "name": "@hexlet/code",
+  "version": "1.0.0",
+  "description": "[![hexlet-check](https://github.com/Itokawa52/react-urfu-project-81/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Itokawa52/react-urfu-project-81/actions)",
+  "homepage": "https://github.com/Itokawa52/react-urfu-project-81#readme",
+  "bugs": {
+    "url": "https://github.com/Itokawa52/react-urfu-project-81/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Itokawa52/react-urfu-project-81.git"
+  },
+  "license": "ISC",
+  "author": "itokawa52",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
