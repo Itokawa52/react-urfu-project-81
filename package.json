@@ -15,11 +15,22 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "rm -rf ./dist && tsc",
+    "start": "node dist/src/index.js",
+    "start:dev": "tsx ./src/index.ts",
+    "test": "vitest run",
+    "test-coverage": "vitest run --coverage",
+    "lint": "oxlint .",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check ."
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "make": "^0.8.1",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }
