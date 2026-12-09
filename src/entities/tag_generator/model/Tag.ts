@@ -1,6 +1,6 @@
 import type {
     Nullable
-} from './../../shared/index.js';
+} from '#shared';
 import {
     type TagAttributes,
     SingleTags
