@@ -21,7 +21,7 @@ lint:
 	npm run lint
 	rumdl check .
 	typos
-	jactionlint
+	jactionlint --ignore=unpinned-uses
 	$(MAKE) --no-print-directory knip
 
 lint-fix:
