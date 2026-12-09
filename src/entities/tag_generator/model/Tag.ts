@@ -1,18 +1,21 @@
+import type {
+    Nullable
+} from './../../shared/index.js';
 import {
-    TagAttributes,
+    type TagAttributes,
     SingleTags
-} from "./TagGeneratorTypes";
+} from '../index.js';
 
 
-class Tag {
+export class Tag {
     readonly tagName: string;
-    attributes: TagAttributes;
+    attributes: Nullable<TagAttributes>;
     content: string;
     readonly isSingle: boolean;
 
     constructor(
         tagName: string,
-        attributes?: {},
+        attributes?: TagAttributes,
         content?: string
     ) {
         this.tagName = tagName;
@@ -34,10 +37,9 @@ class Tag {
     }
 }
 
-function inline(...strings: string[]): string {
+function inline(...strings: Array<string | undefined>): string {
     return strings
         .join('')
         .trim();
 }
 
-export default Tag;

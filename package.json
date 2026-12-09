@@ -14,6 +14,12 @@
   "author": "itokawa52",
   "type": "module",
   "main": "index.js",
+  "imports": {
+    "#shared": "./dist/src/shared/index.js",
+    "#shared/*": "./dist/src/shared/*/index.js",
+    "#entities": "./dist/src/entities/index.js",
+    "#entities/*": "./dist/src/entities/*/index.js"
+  },
   "scripts": {
     "build": "rm -rf ./dist && tsc",
     "start": "node dist/src/index.js",
