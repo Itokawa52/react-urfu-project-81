@@ -1,5 +1,4 @@
 import {
-    TagOptions,
     TagAttributes,
     SingleTags
 } from "./TagGeneratorTypes";
