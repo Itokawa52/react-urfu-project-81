@@ -5,3 +5,6 @@ export {
     SingleTags,
     Tag
 } from "./tag_generator/index.js";
+export {
+    formFor
+} from "./form_for/index.js";

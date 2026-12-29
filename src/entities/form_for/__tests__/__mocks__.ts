@@ -1,0 +1,1 @@
+export const template = { name: 'rob', job: 'hexlet', gender: 'm' };
