@@ -1,4 +1,5 @@
 import { defineConfig } from "vitest/config";
+import { fileURLToPath, URL } from 'node:url'
 
 export default defineConfig({
     test: {
@@ -22,6 +23,16 @@ export default defineConfig({
                 branches: 80,
                 statements: 80,
             },
+        },
+    },
+    resolve: {
+        alias: {
+            '#entities': fileURLToPath(
+                new URL('./src/entities', import.meta.url),
+            ),
+            '#shared': fileURLToPath(
+                new URL('./src/shared', import.meta.url),
+            ),
         },
     },
 });
