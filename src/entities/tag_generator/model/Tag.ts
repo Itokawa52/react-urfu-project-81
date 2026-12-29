@@ -1,21 +1,21 @@
 import type {
-    Nullable
+    Nullable,
+    Dictionary,
 } from '#shared';
 import {
-    type TagAttributes,
     SingleTags
 } from '../index.js';
 
 
 export class Tag {
     readonly tagName: string;
-    attributes: Nullable<TagAttributes>;
+    attributes: Nullable<Dictionary>;
     content: string;
     readonly isSingle: boolean;
 
     constructor(
         tagName: string,
-        attributes?: TagAttributes,
+        attributes?: Dictionary,
         content?: string
     ) {
         this.tagName = tagName;

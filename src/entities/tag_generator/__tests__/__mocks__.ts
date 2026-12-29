@@ -1,7 +1,9 @@
-import type { TagAttributes } from "../types/TagGeneratorTypes.js";
+import type {
+    Dictionary
+} from "#shared";
 
 
-export const attributes: TagAttributes = {
+export const attributes: Dictionary = {
     type: "submit",
     value: 5
 }

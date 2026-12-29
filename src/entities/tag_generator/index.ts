@@ -1,5 +1,4 @@
 export type {
-    TagAttributes,
     TagOptions,
 } from './types/TagGeneratorTypes.js';
 export {

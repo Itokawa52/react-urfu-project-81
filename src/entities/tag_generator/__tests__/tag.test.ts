@@ -1,4 +1,8 @@
-import {describe, expect, test} from "vitest";
+import {
+    describe,
+    expect,
+    test
+} from "vitest";
 import { Tag } from '../model/Tag.js';
 import {
     attributes

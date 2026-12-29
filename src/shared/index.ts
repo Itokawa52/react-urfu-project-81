@@ -1,1 +1,4 @@
-export type { Nullable } from './types/types.js';
+export type {
+    Nullable,
+    Dictionary
+} from './types/types.js';
