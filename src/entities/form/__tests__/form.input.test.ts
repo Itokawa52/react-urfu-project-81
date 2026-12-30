@@ -20,7 +20,7 @@ import {
 } from './__mocks__.js';
 
 
-describe('Form tests', () => {
+describe('Form input tests', () => {
     let form: Form;
 
     beforeEach(() => {

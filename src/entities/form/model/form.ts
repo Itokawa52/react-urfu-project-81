@@ -34,6 +34,15 @@ export class Form {
         this.tags.push(tag);
     }
 
+    submit(value: string = "Save") {
+        const tag = new Tag("input", {
+            type: "submit",
+            value,
+        });
+
+        this.tags.push(tag);
+    }
+
     private getTextArea(name: string, content: string, props?: SymbolRecord): Tag {
         const baseAttributes = {
             cols: 20,
