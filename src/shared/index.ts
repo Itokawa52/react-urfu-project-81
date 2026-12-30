@@ -1,4 +1,9 @@
 export type {
     Nullable,
-    Dictionary
+    StringRecord,
+    SymbolRecord,
+    ObjectWithField,
 } from './types/types.js';
+export {
+    getValueWithoutField
+} from './utils/utils.js';

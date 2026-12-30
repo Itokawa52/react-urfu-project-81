@@ -1,6 +1,6 @@
 import type {
     Nullable,
-    Dictionary,
+    SymbolRecord,
 } from '#shared';
 import {
     SingleTags
@@ -9,13 +9,13 @@ import {
 
 export class Tag {
     readonly tagName: string;
-    attributes: Nullable<Dictionary>;
+    attributes: Nullable<SymbolRecord>;
     content: string;
     readonly isSingle: boolean;
 
     constructor(
         tagName: string,
-        attributes?: Dictionary,
+        attributes?: SymbolRecord,
         content?: string
     ) {
         this.tagName = tagName;
