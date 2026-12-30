@@ -1,9 +1,9 @@
 import type {
-    Dictionary
+    SymbolRecord
 } from "#shared";
 
 
-export const attributes: Dictionary = {
+export const attributes: SymbolRecord = {
     type: "submit",
     value: 5
 }
