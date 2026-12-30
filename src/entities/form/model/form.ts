@@ -8,6 +8,11 @@ import {
 } from '#shared'
 import { Tag } from '#entities';
 
+import {
+    getLabel,
+    getInputTag
+} from '../utils/utils.js'
+
 
 export class Form {
     template: StringRecord;
@@ -23,13 +28,9 @@ export class Form {
             throw new Error(`Field "${name}" does not exist in the template.`);
         }
         const { field, value } = getValueWithoutField(props, "as");
-        let tag;
-        if (field === 'textarea') {
-            tag = this.getTextArea(name, content, value);
-        }
-        else {
-            tag = this.getInput(name, content, value);
-        }
+        const label = getLabel(name);
+        //this.tags.push(label);
+        const tag = getInputTag(field, name, content, value);
 
         this.tags.push(tag);
     }
@@ -41,25 +42,5 @@ export class Form {
         });
 
         this.tags.push(tag);
-    }
-
-    private getTextArea(name: string, content: string, props?: SymbolRecord): Tag {
-        const baseAttributes = {
-            cols: 20,
-            rows: 40,
-            name: name,
-            ...props
-        };
-        return new Tag("textarea", baseAttributes, content);
-    }
-
-    private getInput(name: string, content: string, props?: SymbolRecord): Tag {
-        const baseAttribute = {
-          name: name,
-          type: 'text',
-          value: content,
-            ...props
-        };
-        return new Tag("input", baseAttribute);
     }
 }
