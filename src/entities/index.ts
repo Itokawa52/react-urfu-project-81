@@ -8,3 +8,6 @@ export {
 export {
     formFor
 } from "./form_for/index.js";
+export {
+    Form
+} from './form/index.js';
