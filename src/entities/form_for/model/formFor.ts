@@ -1,5 +1,7 @@
-import type {
-    Dictionary
+import {
+    type StringRecord,
+    type SymbolRecord,
+    getValueWithoutField,
 } from "#shared";
 import {
     Tag
@@ -7,14 +9,20 @@ import {
 
 
 export const formFor = (
-    template: Dictionary,
-    properties: Dictionary,
+    template: StringRecord,
+    properties: SymbolRecord,
     func: (form: any) => void,
 ): string => {
-    const attributes = {
-        action: properties.url ? properties.url : '#',
-        method: "post"
+    const { field, value } = getValueWithoutField(properties, "url");
+    const baseAttributes = {
+        action: field ? field : '#',
+        method: 'post',
     };
-    const formTag = new Tag("form", attributes);
+    const formTag = new Tag("form", { ...baseAttributes, ...value });
     return formTag.toString();
+}
+
+const getTagFromTemplate = (template: StringRecord,
+                            func: (form: any) => void) => {
+    
 }

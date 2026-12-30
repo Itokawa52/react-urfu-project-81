@@ -19,7 +19,8 @@ import {
     textareaWithAttribute,
 } from './__mocks__.js';
 
-describe('simple Form tests', () => {
+
+describe('Form tests', () => {
     let form: Form;
 
     beforeEach(() => {
@@ -92,7 +93,7 @@ describe('simple Form tests', () => {
             const genderTag = form.tags[1];
             expect(genderTag).not.toBe(undefined);
 
-            expect(jobTag!.toString()).toEqual(jobTag);
+            expect(jobTag!.toString()).toEqual(textareaJob);
             expect(genderTag!.toString()).toEqual(textareaGender);
         });
 
