@@ -3,7 +3,10 @@ export type {
     StringRecord,
     SymbolRecord,
     ObjectWithField,
+    BreakingObject
 } from './types/types.js';
 export {
-    getValueWithoutField
+    getValueWithoutField,
+    getWordWithCapitalLetter,
+    breakObjectDownIntoFields
 } from './utils/utils.js';

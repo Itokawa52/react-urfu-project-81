@@ -5,3 +5,7 @@ export type ObjectWithField = {
     field: string,
     value: SymbolRecord,
 }
+export type BreakingObject = {
+    objectWithoutFields: SymbolRecord;
+    fields: SymbolRecord;
+}
