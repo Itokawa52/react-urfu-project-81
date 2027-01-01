@@ -33,6 +33,9 @@ export default defineConfig({
             '#shared': fileURLToPath(
                 new URL('./src/shared', import.meta.url),
             ),
+            '#app': fileURLToPath(
+                new URL('./src/app', import.meta.url),
+            ),
         },
     },
 });

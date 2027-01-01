@@ -18,7 +18,9 @@
     "#shared": "./dist/src/shared/index.js",
     "#shared/*": "./dist/src/shared/*/index.js",
     "#entities": "./dist/src/entities/index.js",
-    "#entities/*": "./dist/src/entities/*/index.js"
+    "#entities/*": "./dist/src/entities/*/index.js",
+    "#app": "./dist/src/app/index.js",
+    "#app/*": "./dist/src/app/*/index.js"
   },
   "scripts": {
     "build": "rm -rf ./dist && tsc",

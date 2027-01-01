@@ -1,1 +1,3 @@
-export { Tag } from '#entities';
+export {
+    HexletCode
+} from '#app';
