@@ -26,7 +26,7 @@
     ".": "./dist/src/index.js"
   },
   "scripts": {
-    "build": "rm -rf ./dist && tsc",
+    "build": "node -e \"require('node:fs').rmSync('./dist', { recursive: true, force: true })\" && tsc",
     "start": "node dist/src/index.js",
     "start:dev": "tsx ./src/index.ts",
     "test": "vitest run",
