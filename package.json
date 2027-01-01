@@ -13,7 +13,7 @@
   "license": "ISC",
   "author": "itokawa52",
   "type": "module",
-  "main": "index.js",
+  "main": "./dist/index.js",
   "imports": {
     "#shared": "./dist/src/shared/index.js",
     "#shared/*": "./dist/src/shared/*/index.js",
@@ -21,6 +21,9 @@
     "#entities/*": "./dist/src/entities/*/index.js",
     "#app": "./dist/src/app/index.js",
     "#app/*": "./dist/src/app/*/index.js"
+  },
+  "exports": {
+    ".": "./dist/src/index.js"
   },
   "scripts": {
     "build": "rm -rf ./dist && tsc",
