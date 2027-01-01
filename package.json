@@ -30,6 +30,7 @@
     "start": "node dist/src/index.js",
     "start:dev": "tsx ./src/index.ts",
     "pretest": "npm run build",
+    "prepare": "npm run build",
     "test": "vitest run",
     "test-coverage": "vitest run --coverage",
     "lint": "oxlint .",
