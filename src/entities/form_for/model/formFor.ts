@@ -1,6 +1,6 @@
 import {
     type StringRecord,
-    type SymbolRecord,
+    type ObjectRecord,
     getValueWithoutField,
 } from "#shared";
 import {
@@ -11,7 +11,7 @@ import {
 
 export const formFor = (
     template: StringRecord,
-    properties: SymbolRecord,
+    properties: ObjectRecord,
     func: (form: Form) => void,
 ): string => {
     const { field, value } = getValueWithoutField(properties, "url");

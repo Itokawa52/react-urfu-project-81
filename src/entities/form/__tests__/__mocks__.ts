@@ -18,3 +18,11 @@ export const textareaWithAttribute = '<textarea cols="50" rows="50" name="job">h
 export const emptySubmit = `<input type="submit" value="Save">`;
 
 export const submitWithValue = `<input type="submit" value="Wow">`;
+
+export const labelName = `<label for="name">Name</label>`;
+
+export const labelJob = `<label for="job">Job</label>`;
+
+export const labelWithCustomContent = `<label for="job">Profession</label>`;
+
+export const labelWithCustomProps = `<label for="job" class="label-lg">Profession</label>`;

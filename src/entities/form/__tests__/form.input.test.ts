@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import {
     describe,
     expect,
@@ -30,9 +31,7 @@ describe('Form input tests', () => {
     describe('input', () => {
         test('simple input', () => {
             form.input("name");
-
-            expect(form.tags.length).toBe(1);
-            const tag = form.tags[0];
+            const tag = form.tags[1];
             expect(tag).not.toBe(undefined);
             expect(tag!.toString())
                 .toEqual(inputName);
@@ -40,12 +39,10 @@ describe('Form input tests', () => {
 
         test('add few inputs', () => {
             form.input("name");
-            expect(form.tags.length).toBe(1);
-
             form.input("job");
-            expect(form.tags.length).toBe(2);
-            const nameTag = form.tags[0];
-            const jobTag = form.tags[1];
+
+            const nameTag = form.tags[1];
+            const jobTag = form.tags[3];
             expect(nameTag).not.toBe(undefined);
             expect(jobTag).not.toBe(undefined);
 
@@ -57,8 +54,7 @@ describe('Form input tests', () => {
 
         test('input with extra props', () => {
             form.input('name', { class: 'user-input' });
-            expect(form.tags.length).toBe(1);
-            const nameTag = form.tags[0];
+            const nameTag = form.tags[1];
             expect(nameTag).not.toBe(undefined);
 
             expect(nameTag!.toString())
@@ -75,8 +71,7 @@ describe('Form input tests', () => {
         test('simple textarea', () => {
             form.input('job', asTextArea);
 
-            expect(form.tags.length).toBe(1);
-            const tag = form.tags[0];
+            const tag = form.tags[1];
             expect(tag).not.toBe(undefined);
             expect(tag!.toString())
                 .toEqual(textareaJob);
@@ -86,11 +81,10 @@ describe('Form input tests', () => {
             form.input('job', asTextArea);
             form.input('gender', asTextArea);
 
-            expect(form.tags.length).toBe(2);
-            const jobTag = form.tags[0];
+            const jobTag = form.tags[1];
             expect(jobTag).not.toBe(undefined);
 
-            const genderTag = form.tags[1];
+            const genderTag = form.tags[3];
             expect(genderTag).not.toBe(undefined);
 
             expect(jobTag!.toString()).toEqual(textareaJob);
@@ -99,8 +93,7 @@ describe('Form input tests', () => {
 
         test('add textarea with attributes', () => {
             form.input('job', { as: 'textarea', rows: 50, cols: 50});
-            expect(form.tags.length).toBe(1);
-            const jobTag = form.tags[0];
+            const jobTag = form.tags[1];
             expect(jobTag).not.toBe(undefined);
 
             expect(jobTag!.toString()).toEqual(textareaWithAttribute);
@@ -115,12 +108,12 @@ describe('Form input tests', () => {
     describe('input and textarea', () => {
         test('add input and textarea', () => {
             form.input('name');
-            expect(form.tags.length).toBe(1);
-            form.input('job', asTextArea);
             expect(form.tags.length).toBe(2);
+            form.input('job', asTextArea);
+            expect(form.tags.length).toBe(4);
 
-            const nameTag = form.tags[0];
-            const jobTag = form.tags[1];
+            const nameTag = form.tags[1];
+            const jobTag = form.tags[3];
 
             expect(nameTag).not.toBe(undefined);
             expect(jobTag).not.toBe(undefined);

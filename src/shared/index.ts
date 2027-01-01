@@ -2,6 +2,7 @@ export type {
     Nullable,
     StringRecord,
     SymbolRecord,
+    ObjectRecord,
     ObjectWithField,
     BreakingObject
 } from './types/types.js';

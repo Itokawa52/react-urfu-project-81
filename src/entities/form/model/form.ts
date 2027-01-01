@@ -1,10 +1,11 @@
 import type {
     StringRecord,
-    SymbolRecord,
+    ObjectRecord,
     Nullable,
 } from "#shared";
 import {
     getValueWithoutField,
+    breakObjectDownIntoFields
 } from '#shared'
 import { Tag } from '#entities';
 
@@ -22,16 +23,22 @@ export class Form {
         this.tags = [];
     }
 
-    input(name: string, props?: Nullable<SymbolRecord>) {
+    input(name: string, props?: Nullable<ObjectRecord>) {
         const content = this.template[name];
         if (content === undefined) {
             throw new Error(`Field "${name}" does not exist in the template.`);
         }
-        const { field, value } = getValueWithoutField(props, "as");
-        const label = getLabel(name);
-        //this.tags.push(label);
-        const tag = getInputTag(field, name, content, value);
 
+        const { "field": tagType, value } = getValueWithoutField(props, "as");
+        const {
+            "objectWithoutFields": tagProps,
+            "fields": labelProps
+        } = breakObjectDownIntoFields(value, ["label", "labelHtml"]);
+
+        const label = getLabel(name, labelProps);
+        this.tags.push(label);
+
+        const tag = getInputTag(tagType, name, content, tagProps);
         this.tags.push(tag);
     }
 

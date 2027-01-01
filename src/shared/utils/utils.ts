@@ -1,12 +1,12 @@
 import type {
-    SymbolRecord,
+    ObjectRecord,
     Nullable,
     ObjectWithField,
     BreakingObject
 } from "#shared";
 
 export const getValueWithoutField = (
-    value: Nullable<SymbolRecord>,
+    value: Nullable<ObjectRecord>,
     field: string
 ): ObjectWithField => {
     if (!value) {
@@ -23,7 +23,7 @@ export const getValueWithoutField = (
 }
 
 export const breakObjectDownIntoFields = (
-    value: Nullable<SymbolRecord>,
+    value: Nullable<ObjectRecord>,
     fields: string[]
 ): BreakingObject => {
     if (!value) {
@@ -32,8 +32,8 @@ export const breakObjectDownIntoFields = (
             fields: {}
         };
     }
-    let objByFields: SymbolRecord = {};
-    let objWithoutFields: SymbolRecord = value;
+    let objByFields = {};
+    let objWithoutFields: ObjectRecord = value;
 
     for (const field of fields) {
         const { [field]: newField, ...newObj } = objWithoutFields;
