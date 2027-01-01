@@ -1,3 +1,3 @@
 export {
-    HexletCode
+    HexletCode as default
 } from '#app';
